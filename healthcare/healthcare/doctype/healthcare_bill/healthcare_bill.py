@@ -237,6 +237,36 @@ def create_bill_from_fitness_session(session):
 
 
 @frappe.whitelist()
+def create_bill_from_pharmacy_dispense(dispense):
+	dispense = frappe.get_doc("Pharmacy Dispense", dispense)
+	if dispense.docstatus != 1:
+		frappe.throw(_("Submit the Pharmacy Dispense before creating a bill"))
+	return _create_wellness_bill(
+		dispense,
+		dispense.practitioner,
+		"Pharmacy",
+		_("Pharmacy Dispense - {0}").format(dispense.patient_name or dispense.patient),
+		dispense.total,
+		"Pharmacy Dispense",
+	)
+
+
+@frappe.whitelist()
+def create_bill_from_lab_package_order(order):
+	order = frappe.get_doc("Lab Package Order", order)
+	if order.docstatus != 1:
+		frappe.throw(_("Submit the Lab Package Order before creating a bill"))
+	return _create_wellness_bill(
+		order,
+		order.practitioner,
+		"Lab Package",
+		_("Lab Package - {0}").format(order.lab_package),
+		order.package_rate,
+		"Lab Package Order",
+	)
+
+
+@frappe.whitelist()
 def make_sales_invoice(source_name):
 	bill = frappe.get_doc("Healthcare Bill", source_name)
 	if bill.docstatus != 1:

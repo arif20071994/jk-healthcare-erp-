@@ -20,7 +20,7 @@
    "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Item Type",
-   "options": "Consultation\nProcedure\nLab Test\nNutrition\nFitness\nOther",
+   "options": "Consultation\nProcedure\nLab Test\nNutrition\nFitness\nPharmacy\nLab Package\nOther",
    "reqd": 1
   },
   {

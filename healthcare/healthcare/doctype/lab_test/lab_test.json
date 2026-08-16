@@ -69,7 +69,8 @@
   "descriptive_toggle",
   "sensitivity_toggle",
   "amended_from",
-  "prescription"
+  "prescription",
+  "lab_package_order"
  ],
  "fields": [
   {
@@ -472,6 +473,13 @@
    "print_hide": 1,
    "read_only": 1,
    "report_hide": 1
+  },
+  {
+   "fieldname": "lab_package_order",
+   "fieldtype": "Link",
+   "label": "Lab Package Order",
+   "options": "Lab Package Order",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_26",

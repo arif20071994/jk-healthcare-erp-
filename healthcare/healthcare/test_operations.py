@@ -13,7 +13,9 @@ from healthcare.healthcare.operations import (
 	calculate_bill_totals,
 	calculate_bmi,
 	calculate_fitness_progress,
+	calculate_lab_package_pricing,
 	calculate_nutrition_totals,
+	calculate_pharmacy_totals,
 	get_assigned_practitioner_names,
 	get_consultation_charge,
 	validate_facility_consistency,
@@ -169,6 +171,41 @@ class TestHealthcareOperations(unittest.TestCase):
 		self.assertEqual(nutrition["amount"], 800)
 		self.assertEqual(fitness["item_type"], "Fitness")
 		self.assertEqual(fitness["amount"], 600)
+
+	def test_pharmacy_dispense_totals(self):
+		totals = calculate_pharmacy_totals([
+			{"qty": 2, "rate": 40},
+			{"qty": 1, "rate": 120},
+		])
+		self.assertEqual(totals["total"], 200)
+		self.assertEqual(totals["items"][0]["amount"], 80)
+
+	def test_pharmacy_requires_items(self):
+		with self.assertRaises(ValueError):
+			calculate_pharmacy_totals([])
+
+	def test_lab_package_discount_pricing(self):
+		pricing = calculate_lab_package_pricing(
+			[{"rate": 400}, {"rate": 600}, {"rate": 200}],
+			discount_percent=20,
+		)
+		self.assertEqual(pricing["list_total"], 1200)
+		self.assertEqual(pricing["package_rate"], 960)
+		self.assertEqual(pricing["savings"], 240)
+
+	def test_lab_package_explicit_rate(self):
+		pricing = calculate_lab_package_pricing(
+			[{"rate": 500}, {"rate": 500}],
+			package_rate=800,
+		)
+		self.assertEqual(pricing["package_rate"], 800)
+		self.assertEqual(pricing["savings"], 200)
+
+	def test_lab_package_rejects_empty_and_bad_discount(self):
+		with self.assertRaises(ValueError):
+			calculate_lab_package_pricing([])
+		with self.assertRaises(ValueError):
+			calculate_lab_package_pricing([{"rate": 100}], discount_percent=150)
 
 
 if __name__ == "__main__":

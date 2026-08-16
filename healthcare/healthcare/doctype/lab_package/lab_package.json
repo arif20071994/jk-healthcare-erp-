@@ -1,0 +1,152 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "field:package_name",
+ "creation": "2026-08-16 09:50:00.000000",
+ "doctype": "DocType",
+ "document_type": "Setup",
+ "engine": "InnoDB",
+ "field_order": [
+  "package_name",
+  "healthcare_facility",
+  "is_active",
+  "column_break_1",
+  "discount_percent",
+  "list_total",
+  "package_rate",
+  "savings",
+  "section_tests",
+  "tests",
+  "section_notes",
+  "description"
+ ],
+ "fields": [
+  {
+   "fieldname": "package_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Package Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "healthcare_facility",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hospital / Clinic",
+   "options": "Healthcare Facility"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "label": "Active"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "discount_percent",
+   "fieldtype": "Percent",
+   "label": "Discount %"
+  },
+  {
+   "default": "0",
+   "fieldname": "list_total",
+   "fieldtype": "Currency",
+   "label": "Individual Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "package_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Package Rate"
+  },
+  {
+   "default": "0",
+   "fieldname": "savings",
+   "fieldtype": "Currency",
+   "label": "Savings",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_tests",
+   "fieldtype": "Section Break",
+   "label": "Tests in Package"
+  },
+  {
+   "fieldname": "tests",
+   "fieldtype": "Table",
+   "label": "Tests",
+   "options": "Lab Package Test",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Lab Package Order",
+   "link_fieldname": "lab_package"
+  }
+ ],
+ "modified": "2026-08-16 09:50:00.000000",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Lab Package",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Laboratory User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "restrict_to_domain": "Healthcare",
+ "search_fields": "package_name",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "package_name",
+ "track_changes": 1
+}

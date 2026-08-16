@@ -167,6 +167,45 @@ def calculate_fitness_progress(sessions_planned, sessions_completed):
 	}
 
 
+def calculate_pharmacy_totals(items):
+	"""Sum pharmacy dispense lines."""
+	if not items:
+		raise ValueError("Add at least one medicine to dispense")
+	return calculate_bill_totals(items, paid_amount=0, submitted=False)
+
+
+def calculate_lab_package_pricing(tests, package_rate=None, discount_percent=0):
+	"""Price a lab package from individual tests and an optional discount."""
+	if not tests:
+		raise ValueError("Add at least one lab test to the package")
+
+	list_total = 0.0
+	for test in tests:
+		list_total += float(test.get("rate") or 0)
+	list_total = round(list_total, 2)
+
+	discount_percent = float(discount_percent or 0)
+	if discount_percent < 0 or discount_percent > 100:
+		raise ValueError("Discount percent must be between 0 and 100")
+
+	if discount_percent:
+		selling = round(list_total * (1 - discount_percent / 100.0), 2)
+	elif package_rate not in (None, ""):
+		selling = round(float(package_rate), 2)
+	else:
+		selling = list_total
+
+	if selling < 0:
+		raise ValueError("Package rate cannot be negative")
+
+	return {
+		"list_total": list_total,
+		"package_rate": selling,
+		"discount_percent": discount_percent,
+		"savings": round(list_total - selling, 2),
+	}
+
+
 def calculate_bill_totals(items, paid_amount=0, submitted=False):
 	"""Calculate bill totals and payment status from line items."""
 	total = 0.0
