@@ -208,10 +208,19 @@ auto_cancel_exempted_doctypes = [
 global_search_doctypes = {
 	"Healthcare": [
 		{'doctype': 'Patient', 'index': 1},
-		{'doctype': 'Medical Department', 'index': 2},
-		{'doctype': 'Vital Signs', 'index': 3},
-		{'doctype': 'Healthcare Practitioner', 'index': 4},
-		{'doctype': 'Patient Appointment', 'index': 5},
+		{'doctype': 'Healthcare Facility', 'index': 2},
+		{'doctype': 'Healthcare Bill', 'index': 3},
+		{'doctype': 'Nutrition Plan', 'index': 4},
+		{'doctype': 'Nutrition Consultation', 'index': 5},
+		{'doctype': 'Fitness Program', 'index': 6},
+		{'doctype': 'Fitness Session', 'index': 7},
+		{'doctype': 'Pharmacy Dispense', 'index': 8},
+		{'doctype': 'Lab Package', 'index': 9},
+		{'doctype': 'Lab Package Order', 'index': 10},
+		{'doctype': 'Medical Department', 'index': 11},
+		{'doctype': 'Vital Signs', 'index': 5},
+		{'doctype': 'Healthcare Practitioner', 'index': 6},
+		{'doctype': 'Patient Appointment', 'index': 7},
 		{'doctype': 'Healthcare Service Unit', 'index': 6},
 		{'doctype': 'Patient Encounter', 'index': 7},
 		{'doctype': 'Antibiotic', 'index': 8},
@@ -239,6 +248,8 @@ domains = {
 }
 
 standard_portal_menu_items = [
+	{"title": _("ERP Demo"), "route": "/erp-demo", "reference_doctype": "Patient", "role": "Patient"},
+	{"title": _("My Wellness"), "route": "/wellness", "reference_doctype": "Patient", "role": "Patient"},
 	{"title": _("Personal Details"), "route": "/personal-details", "reference_doctype": "Patient", "role": "Patient"},
 	{"title": _("Timesheets"), "route": "/timesheets", "reference_doctype": "Timesheet", "role": "Customer"},
 	{"title": _("Lab Test"), "route": "/lab-test", "reference_doctype": "Lab Test", "role": "Patient"},
@@ -253,7 +264,12 @@ has_website_permission = {
 	"Lab Test": "healthcare.healthcare.web_form.lab_test.lab_test.has_website_permission",
 	"Patient Encounter": "healthcare.healthcare.web_form.prescription.prescription.has_website_permission",
 	"Patient Appointment": "healthcare.healthcare.web_form.patient_appointments.patient_appointments.has_website_permission",
-	"Patient": "healthcare.healthcare.web_form.personal_details.personal_details.has_website_permission"
+	"Patient": "healthcare.healthcare.web_form.personal_details.personal_details.has_website_permission",
+	"Nutrition Plan": "healthcare.healthcare.portal.has_website_permission",
+	"Fitness Program": "healthcare.healthcare.portal.has_website_permission",
+	"Healthcare Bill": "healthcare.healthcare.portal.has_website_permission",
+	"Pharmacy Dispense": "healthcare.healthcare.portal.has_website_permission",
+	"Lab Package Order": "healthcare.healthcare.portal.has_website_permission",
 }
 
 standard_queries = {

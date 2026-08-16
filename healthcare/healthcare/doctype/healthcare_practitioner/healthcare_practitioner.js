@@ -34,6 +34,12 @@ frappe.ui.form.on('Healthcare Practitioner', {
 
 		set_query_service_item(frm, 'inpatient_visit_charge_item');
 		set_query_service_item(frm, 'op_consulting_charge_item');
+
+		frm.set_query('healthcare_facility', function() {
+			return {
+				filters: { is_active: 1 }
+			};
+		});
 	}
 });
 

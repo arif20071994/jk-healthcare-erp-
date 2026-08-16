@@ -1,0 +1,133 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="wellness-app">
+	<h1>{{ _("My Wellness") }}</h1>
+	<p class="text-muted">
+		{{ patient.patient_name }}
+		{% if patient.healthcare_facility %}
+			&middot; {{ patient.healthcare_facility }}
+		{% endif %}
+	</p>
+
+	<div class="row">
+		<div class="col-sm-6">
+			<h3>{{ _("Appointments") }}</h3>
+			{% if appointments %}
+			<ul class="list-unstyled">
+				{% for row in appointments %}
+				<li>{{ row.appointment_date }} &middot; {{ row.practitioner_name or "" }} &middot; {{ row.status }}</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p class="text-muted">{{ _("No appointments yet.") }}</p>
+			{% endif %}
+			<p><a href="/patient-appointments">{{ _("View appointments") }}</a></p>
+		</div>
+
+		<div class="col-sm-6">
+			<h3>{{ _("Bills") }}</h3>
+			{% if bills %}
+			<ul class="list-unstyled">
+				{% for row in bills %}
+				<li>{{ row.name }} &middot; {{ row.total }} &middot; {{ row.status }}</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p class="text-muted">{{ _("No bills yet.") }}</p>
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-sm-6">
+			<h3>{{ _("Nutrition Plans") }}</h3>
+			{% if nutrition_plans %}
+			<ul class="list-unstyled">
+				{% for row in nutrition_plans %}
+				<li>{{ row.goal }} &middot; {{ row.status }}{% if row.total_calories %} &middot; {{ row.total_calories }} kcal{% endif %}</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p class="text-muted">{{ _("No nutrition plan assigned yet.") }}</p>
+			{% endif %}
+		</div>
+
+		<div class="col-sm-6">
+			<h3>{{ _("Fitness Programs") }}</h3>
+			{% if fitness_programs %}
+			<ul class="list-unstyled">
+				{% for row in fitness_programs %}
+				<li>{{ row.goal }} &middot; {{ row.sessions_completed or 0 }}/{{ row.sessions_planned or 0 }} &middot; {{ row.status }}</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p class="text-muted">{{ _("No fitness program assigned yet.") }}</p>
+			{% endif %}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-sm-6">
+			<h3>{{ _("Pharmacy") }}</h3>
+			{% if pharmacy %}
+			<ul class="list-unstyled">
+				{% for row in pharmacy %}
+				<li>{{ row.name }} &middot; {{ row.posting_date }} &middot; {{ row.status }}</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p class="text-muted">{{ _("No medicines dispensed yet.") }}</p>
+			{% endif %}
+			<p><a href="/prescription">{{ _("View prescriptions") }}</a></p>
+		</div>
+
+		<div class="col-sm-6">
+			<h3>{{ _("Lab Packages") }}</h3>
+			{% if lab_orders %}
+			<p><strong>{{ _("My orders") }}</strong></p>
+			<ul class="list-unstyled">
+				{% for row in lab_orders %}
+				<li>{{ row.lab_package }} &middot; {{ row.status }} &middot; {{ row.package_rate }}</li>
+				{% endfor %}
+			</ul>
+			{% endif %}
+			{% if lab_packages %}
+			<p><strong>{{ _("Available packages") }}</strong></p>
+			<ul class="list-unstyled">
+				{% for row in lab_packages %}
+				<li>
+					{{ row.package_name }} &middot; {{ row.package_rate }}
+					<button class="btn btn-xs btn-default request-lab-package" data-package="{{ row.name }}">
+						{{ _("Request") }}
+					</button>
+				</li>
+				{% endfor %}
+			</ul>
+			{% else %}
+			<p class="text-muted">{{ _("No lab packages published yet.") }}</p>
+			{% endif %}
+			<p><a href="/lab-test">{{ _("View lab tests") }}</a></p>
+		</div>
+	</div>
+</div>
+
+<script>
+frappe.ready(function() {
+	$('.request-lab-package').on('click', function() {
+		const package_name = $(this).data('package');
+		frappe.call({
+			method: 'healthcare.healthcare.portal.request_lab_package',
+			args: { package: package_name },
+			freeze: true,
+			callback: function(r) {
+				if (r.message) {
+					frappe.msgprint(__('Lab package order {0} created', [r.message]));
+					window.location.reload();
+				}
+			}
+		});
+	});
+});
+</script>
+{% endblock %}

@@ -19,6 +19,7 @@
   "image",
   "column_break_7",
   "status",
+  "practitioner_role",
   "mobile_phone",
   "residence_phone",
   "office_phone",
@@ -28,6 +29,7 @@
   "designation",
   "column_break_17",
   "user_id",
+  "healthcare_facility",
   "hospital",
   "appointments",
   "practitioner_schedules",
@@ -110,6 +112,14 @@
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "healthcare_facility",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hospital / Clinic",
+   "options": "Healthcare Facility"
+  },
+  {
+   "fetch_from": "healthcare_facility.facility_name",
    "fieldname": "hospital",
    "fieldtype": "Data",
    "label": "Hospital"
@@ -266,6 +276,16 @@
    "in_list_view": 1,
    "label": "Status",
    "options": "\nActive\nDisabled",
+   "reqd": 1
+  },
+  {
+   "default": "Doctor",
+   "fieldname": "practitioner_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Role",
+   "options": "Doctor\nNutritionist\nFitness Trainer",
    "reqd": 1
   },
   {

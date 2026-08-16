@@ -41,6 +41,14 @@ data = {
 			{
 				'fieldname': 'ref_practitioner', 'label': 'Referring Practitioner', 'fieldtype': 'Link', 'options': 'Healthcare Practitioner',
 				'insert_after': 'customer'
+			},
+			{
+				'fieldname': 'healthcare_facility', 'label': 'Hospital / Clinic', 'fieldtype': 'Link',
+				'options': 'Healthcare Facility', 'insert_after': 'patient_name'
+			},
+			{
+				'fieldname': 'healthcare_bill', 'label': 'Healthcare Bill', 'fieldtype': 'Link',
+				'options': 'Healthcare Bill', 'insert_after': 'healthcare_facility', 'read_only': 1
 			}
 		],
 		'Sales Invoice Item': [

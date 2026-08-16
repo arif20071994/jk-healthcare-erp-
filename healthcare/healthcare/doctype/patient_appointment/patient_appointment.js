@@ -24,6 +24,15 @@ frappe.ui.form.on('Patient Appointment', {
 		});
 
 		frm.set_query('practitioner', function() {
+			if (frm.doc.healthcare_facility) {
+				return {
+					query: 'healthcare.healthcare.doctype.healthcare_facility.healthcare_facility.get_facility_practitioner_list',
+					filters: {
+						healthcare_facility: frm.doc.healthcare_facility,
+						department: frm.doc.department
+					}
+				};
+			}
 			if (frm.doc.department) {
 				return {
 					filters: {
@@ -31,6 +40,12 @@ frappe.ui.form.on('Patient Appointment', {
 					}
 				};
 			}
+		});
+
+		frm.set_query('healthcare_facility', function() {
+			return {
+				filters: { is_active: 1 }
+			};
 		});
 
 		frm.set_query('service_unit', function() {
@@ -136,6 +151,45 @@ frappe.ui.form.on('Patient Appointment', {
 			frm.add_custom_button(__('Vital Signs'), function() {
 				create_vital_signs(frm);
 			}, __('Create'));
+
+			frm.add_custom_button(__('Healthcare Bill'), function() {
+				frappe.call({
+					method: 'healthcare.healthcare.doctype.healthcare_bill.healthcare_bill.create_bill_from_appointment',
+					args: { appointment: frm.doc.name },
+					freeze: true,
+					callback: function(r) {
+						if (r.message) {
+							frappe.set_route('Form', 'Healthcare Bill', r.message.name);
+						}
+					}
+				});
+			}, __('Create'));
+
+			frm.add_custom_button(__('Nutrition Consultation'), function() {
+				frappe.call({
+					method: 'healthcare.healthcare.doctype.nutrition_consultation.nutrition_consultation.create_from_appointment',
+					args: { appointment: frm.doc.name },
+					freeze: true,
+					callback: function(r) {
+						if (r.message) {
+							frappe.set_route('Form', 'Nutrition Consultation', r.message);
+						}
+					}
+				});
+			}, __('Create'));
+
+			frm.add_custom_button(__('Fitness Session'), function() {
+				frappe.call({
+					method: 'healthcare.healthcare.doctype.fitness_session.fitness_session.create_from_appointment',
+					args: { appointment: frm.doc.name },
+					freeze: true,
+					callback: function(r) {
+						if (r.message) {
+							frappe.set_route('Form', 'Fitness Session', r.message);
+						}
+					}
+				});
+			}, __('Create'));
 		}
 	},
 
@@ -154,6 +208,9 @@ frappe.ui.form.on('Patient Appointment', {
 						age = calculate_age(data.message.dob);
 					}
 					frappe.model.set_value(frm.doctype, frm.docname, 'patient_age', age);
+					if (!frm.doc.healthcare_facility && data.message.healthcare_facility) {
+						frm.set_value('healthcare_facility', data.message.healthcare_facility);
+					}
 				}
 			});
 		} else {

@@ -1,0 +1,274 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "autoname": "naming_series:",
+ "creation": "2026-08-16 09:35:00.000000",
+ "doctype": "DocType",
+ "document_type": "Document",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "patient",
+  "patient_name",
+  "nutritionist",
+  "nutritionist_name",
+  "column_break_1",
+  "healthcare_facility",
+  "company",
+  "status",
+  "goal",
+  "section_dates",
+  "start_date",
+  "end_date",
+  "column_break_2",
+  "target_calories",
+  "target_protein",
+  "target_carbs",
+  "target_fat",
+  "section_meals",
+  "meals",
+  "section_totals",
+  "total_calories",
+  "total_protein",
+  "column_break_3",
+  "total_carbs",
+  "total_fat",
+  "section_notes",
+  "allergies",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "HLC-NUT-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "patient",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Patient",
+   "options": "Patient",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "patient.patient_name",
+   "fieldname": "patient_name",
+   "fieldtype": "Data",
+   "label": "Patient Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "nutritionist",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Nutritionist",
+   "options": "Healthcare Practitioner",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "nutritionist.practitioner_name",
+   "fieldname": "nutritionist_name",
+   "fieldtype": "Data",
+   "label": "Nutritionist Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "healthcare_facility",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hospital / Clinic",
+   "options": "Healthcare Facility"
+  },
+  {
+   "fetch_from": "healthcare_facility.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nActive\nCompleted\nCancelled"
+  },
+  {
+   "fieldname": "goal",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Goal",
+   "options": "Weight Loss\nWeight Gain\nDiabetes Care\nPCOS\nCardiac\nPediatric\nGeneral Wellness",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_dates",
+   "fieldtype": "Section Break",
+   "label": "Targets"
+  },
+  {
+   "fieldname": "start_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Start Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_date",
+   "fieldtype": "Date",
+   "label": "End Date"
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "target_calories",
+   "fieldtype": "Float",
+   "label": "Target Calories"
+  },
+  {
+   "fieldname": "target_protein",
+   "fieldtype": "Float",
+   "label": "Target Protein (g)"
+  },
+  {
+   "fieldname": "target_carbs",
+   "fieldtype": "Float",
+   "label": "Target Carbs (g)"
+  },
+  {
+   "fieldname": "target_fat",
+   "fieldtype": "Float",
+   "label": "Target Fat (g)"
+  },
+  {
+   "fieldname": "section_meals",
+   "fieldtype": "Section Break",
+   "label": "Daily Meals"
+  },
+  {
+   "fieldname": "meals",
+   "fieldtype": "Table",
+   "label": "Meals",
+   "options": "Nutrition Plan Meal"
+  },
+  {
+   "fieldname": "section_totals",
+   "fieldtype": "Section Break",
+   "label": "Daily Totals"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_calories",
+   "fieldtype": "Float",
+   "label": "Total Calories",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_protein",
+   "fieldtype": "Float",
+   "label": "Total Protein (g)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "total_carbs",
+   "fieldtype": "Float",
+   "label": "Total Carbs (g)",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "total_fat",
+   "fieldtype": "Float",
+   "label": "Total Fat (g)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "allergies",
+   "fieldtype": "Small Text",
+   "label": "Allergies / Restrictions"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "links": [
+  {
+   "link_doctype": "Nutrition Consultation",
+   "link_fieldname": "nutrition_plan"
+  }
+ ],
+ "modified": "2026-08-16 09:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Nutrition Plan",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Healthcare Administrator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Physician",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Nursing User",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "restrict_to_domain": "Healthcare",
+ "search_fields": "patient_name, nutritionist_name, goal, status",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "title_field": "patient_name",
+ "track_changes": 1
+}

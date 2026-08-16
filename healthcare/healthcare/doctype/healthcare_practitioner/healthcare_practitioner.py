@@ -29,6 +29,7 @@ class HealthcarePractitioner(Document):
 
 	def validate(self):
 		self.set_full_name()
+		self.set_hospital_from_facility()
 		validate_party_accounts(self)
 		if self.inpatient_visit_charge_item:
 			validate_service_item(self.inpatient_visit_charge_item, 'Configure a service Item for Inpatient Consulting Charge Item')
@@ -52,6 +53,12 @@ class HealthcarePractitioner(Document):
 			self.practitioner_name = ' '.join(filter(None, [self.first_name, self.last_name]))
 		else:
 			self.practitioner_name = self.first_name
+
+	def set_hospital_from_facility(self):
+		if self.healthcare_facility:
+			self.hospital = frappe.db.get_value(
+				'Healthcare Facility', self.healthcare_facility, 'facility_name'
+			)
 
 	def validate_user_id(self):
 		if not frappe.db.exists('User', self.user_id):

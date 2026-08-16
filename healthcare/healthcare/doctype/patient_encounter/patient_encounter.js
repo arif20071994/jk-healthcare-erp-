@@ -59,6 +59,21 @@ frappe.ui.form.on('Patient Encounter', {
 				create_procedure(frm);
 			},'Create');
 
+			if (frm.doc.drug_prescription) {
+				frm.add_custom_button(__('Pharmacy Dispense'), function() {
+					frappe.call({
+						method: 'healthcare.healthcare.doctype.pharmacy_dispense.pharmacy_dispense.create_from_encounter',
+						args: { encounter: frm.doc.name },
+						freeze: true,
+						callback: function(r) {
+							if (r.message) {
+								frappe.set_route('Form', 'Pharmacy Dispense', r.message);
+							}
+						}
+					});
+				}, 'Create');
+			}
+
 			if (frm.doc.drug_prescription && frm.doc.inpatient_record && frm.doc.inpatient_status === "Admitted") {
 				frm.add_custom_button(__('Inpatient Medication Order'), function() {
 					frappe.model.open_mapped_doc({
