@@ -208,10 +208,12 @@ auto_cancel_exempted_doctypes = [
 global_search_doctypes = {
 	"Healthcare": [
 		{'doctype': 'Patient', 'index': 1},
-		{'doctype': 'Medical Department', 'index': 2},
-		{'doctype': 'Vital Signs', 'index': 3},
-		{'doctype': 'Healthcare Practitioner', 'index': 4},
-		{'doctype': 'Patient Appointment', 'index': 5},
+		{'doctype': 'Healthcare Facility', 'index': 2},
+		{'doctype': 'Healthcare Bill', 'index': 3},
+		{'doctype': 'Medical Department', 'index': 4},
+		{'doctype': 'Vital Signs', 'index': 5},
+		{'doctype': 'Healthcare Practitioner', 'index': 6},
+		{'doctype': 'Patient Appointment', 'index': 7},
 		{'doctype': 'Healthcare Service Unit', 'index': 6},
 		{'doctype': 'Patient Encounter', 'index': 7},
 		{'doctype': 'Antibiotic', 'index': 8},

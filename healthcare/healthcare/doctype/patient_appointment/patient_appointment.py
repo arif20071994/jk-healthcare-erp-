@@ -18,6 +18,7 @@ from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings impor
 	get_income_account,
 	get_receivable_account,
 )
+from healthcare.healthcare.operations import FacilityMismatchError, validate_facility_consistency
 from healthcare.healthcare.utils import (
 	check_fee_validity,
 	get_service_item_and_practitioner_charge,
@@ -35,10 +36,41 @@ class PatientAppointment(Document):
 	def validate(self):
 		self.validate_overlaps()
 		self.validate_service_unit()
+		self.validate_facility()
 		self.set_appointment_datetime()
 		self.validate_customer_created()
 		self.set_status()
 		self.set_title()
+
+	def validate_facility(self):
+		if not self.get("healthcare_facility"):
+			return
+
+		patient_facility = frappe.db.get_value("Patient", self.patient, "healthcare_facility")
+		practitioner_facility = None
+		assigned = None
+		if self.practitioner:
+			practitioner_facility = frappe.db.get_value(
+				"Healthcare Practitioner", self.practitioner, "healthcare_facility"
+			)
+			assigned = frappe.get_all(
+				"Healthcare Facility Practitioner",
+				filters={
+					"parent": self.healthcare_facility,
+					"parenttype": "Healthcare Facility",
+				},
+				fields=["practitioner", "is_active"],
+			)
+		try:
+			validate_facility_consistency(
+				appointment_facility=self.healthcare_facility,
+				patient_facility=patient_facility,
+				practitioner_facility=practitioner_facility,
+				assigned_practitioners=assigned,
+				practitioner=self.practitioner,
+			)
+		except FacilityMismatchError as exc:
+			frappe.throw(_(str(exc)), title=_("Facility Mismatch"))
 
 	def after_insert(self):
 		self.update_prescription_details()

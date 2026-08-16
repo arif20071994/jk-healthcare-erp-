@@ -24,6 +24,8 @@
   "image",
   "column_break_14",
   "status",
+  "healthcare_facility",
+  "facility_type",
   "uid",
   "inpatient_record",
   "inpatient_status",
@@ -157,6 +159,20 @@
    "no_copy": 1,
    "options": "Active\nDisabled",
    "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "healthcare_facility",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hospital / Clinic",
+   "options": "Healthcare Facility"
+  },
+  {
+   "fetch_from": "healthcare_facility.facility_type",
+   "fieldname": "facility_type",
+   "fieldtype": "Data",
+   "label": "Facility Type",
    "read_only": 1
   },
   {

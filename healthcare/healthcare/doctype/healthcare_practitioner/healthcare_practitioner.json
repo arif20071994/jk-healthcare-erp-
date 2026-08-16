@@ -28,6 +28,7 @@
   "designation",
   "column_break_17",
   "user_id",
+  "healthcare_facility",
   "hospital",
   "appointments",
   "practitioner_schedules",
@@ -110,6 +111,14 @@
    "fieldtype": "Column Break"
   },
   {
+   "fieldname": "healthcare_facility",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Hospital / Clinic",
+   "options": "Healthcare Facility"
+  },
+  {
+   "fetch_from": "healthcare_facility.facility_name",
    "fieldname": "hospital",
    "fieldtype": "Data",
    "label": "Hospital"
