@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JK Healthcare ERP Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="login-screen" class="login">
+    <div class="login-card">
+      <span class="badge">JK Lifestyle Digital Solutions</span>
+      <h1>JK Healthcare ERP</h1>
+      <p>হাসপাতাল, ক্লিনিক, ওয়েলনেস, ফার্মেসি ও ল্যাব — পুরো ডেমো দেখুন।</p>
+      <label for="role">রোল বেছে নিন</label>
+      <select id="role">
+        <option value="admin">অ্যাডমিন / রিসেপশন</option>
+        <option value="doctor">ডাক্তার</option>
+        <option value="nutritionist">পুষ্টিবিদ</option>
+        <option value="trainer">ফিটনেস ট্রেইনার</option>
+        <option value="patient">পেশেন্ট পোর্টাল</option>
+      </select>
+      <button class="btn wide" id="enter-demo" type="button">ডেমো খুলুন</button>
+      <p class="muted">পাসওয়ার্ড লাগবে না। সব ডেটা স্যাম্পল।</p>
+    </div>
+  </section>
+
+  <section id="app-screen" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <strong>JK Healthcare</strong><br>
+        <small>Total Wellness ERP</small>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <div>
+          <strong id="page-title">ড্যাশবোর্ড</strong>
+          <div class="role" id="role-label"></div>
+        </div>
+        <div class="row">
+          <button class="btn secondary" id="switch-role" type="button">রোল বদলান</button>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>

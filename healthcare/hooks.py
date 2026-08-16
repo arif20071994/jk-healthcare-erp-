@@ -248,6 +248,7 @@ domains = {
 }
 
 standard_portal_menu_items = [
+	{"title": _("ERP Demo"), "route": "/erp-demo", "reference_doctype": "Patient", "role": "Patient"},
 	{"title": _("My Wellness"), "route": "/wellness", "reference_doctype": "Patient", "role": "Patient"},
 	{"title": _("Personal Details"), "route": "/personal-details", "reference_doctype": "Patient", "role": "Patient"},
 	{"title": _("Timesheets"), "route": "/timesheets", "reference_doctype": "Timesheet", "role": "Customer"},
