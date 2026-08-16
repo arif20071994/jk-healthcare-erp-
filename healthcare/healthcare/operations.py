@@ -81,15 +81,89 @@ def validate_facility_consistency(
 			)
 
 
-def build_consultation_bill_item(charge, description="Consultation Fee"):
-	"""Build a single consultation line for a Healthcare Bill."""
+def build_wellness_bill_item(charge, description, item_type="Consultation"):
+	"""Build a bill line for doctor, nutritionist, or fitness services."""
 	rate = float(charge or 0)
 	return {
-		"item_type": "Consultation",
+		"item_type": item_type,
 		"description": description,
 		"qty": 1,
 		"rate": rate,
 		"amount": rate,
+	}
+
+
+def build_consultation_bill_item(charge, description="Consultation Fee"):
+	"""Build a single consultation line for a Healthcare Bill."""
+	return build_wellness_bill_item(charge, description, item_type="Consultation")
+
+
+def calculate_bmi(weight_kg, height_cm):
+	"""Return BMI and WHO category from weight (kg) and height (cm)."""
+	weight = float(weight_kg or 0)
+	height = float(height_cm or 0)
+	if weight <= 0 or height <= 0:
+		raise ValueError("Weight and height must be greater than zero")
+	height_m = height / 100.0
+	bmi = round(weight / (height_m * height_m), 1)
+	if bmi < 18.5:
+		category = "Underweight"
+	elif bmi < 25:
+		category = "Normal"
+	elif bmi < 30:
+		category = "Overweight"
+	else:
+		category = "Obese"
+	return {"bmi": bmi, "bmi_category": category}
+
+
+def calculate_nutrition_totals(meals, targets=None):
+	"""Sum meal macros and check the daily calorie target."""
+	totals = {"calories": 0.0, "protein": 0.0, "carbs": 0.0, "fat": 0.0}
+	for meal in meals or []:
+		totals["calories"] += float(meal.get("calories") or 0)
+		totals["protein"] += float(meal.get("protein_g") or meal.get("protein") or 0)
+		totals["carbs"] += float(meal.get("carbs_g") or meal.get("carbs") or 0)
+		totals["fat"] += float(meal.get("fat_g") or meal.get("fat") or 0)
+	for key in totals:
+		totals[key] = round(totals[key], 2)
+
+	targets = targets or {}
+	target_calories = float(targets.get("target_calories") or 0)
+	totals["target_calories"] = target_calories
+	if target_calories:
+		totals["within_calorie_target"] = abs(totals["calories"] - target_calories) <= (
+			target_calories * 0.10
+		)
+	else:
+		totals["within_calorie_target"] = True
+	return totals
+
+
+def calculate_fitness_progress(sessions_planned, sessions_completed):
+	"""Return fitness program progress from planned vs completed sessions."""
+	planned = int(sessions_planned or 0)
+	completed = int(sessions_completed or 0)
+	if planned < 0:
+		raise ValueError("Planned sessions cannot be negative")
+	if completed < 0:
+		raise ValueError("Completed sessions cannot be negative")
+	if planned and completed > planned:
+		raise ValueError("Completed sessions cannot exceed planned sessions")
+
+	if completed <= 0:
+		status = "Not Started"
+	elif planned and completed >= planned:
+		status = "Completed"
+	else:
+		status = "In Progress"
+
+	percent = 0.0 if planned == 0 else round((completed / float(planned)) * 100, 1)
+	return {
+		"sessions_planned": planned,
+		"sessions_completed": completed,
+		"progress_percent": percent,
+		"status": status,
 	}
 
 

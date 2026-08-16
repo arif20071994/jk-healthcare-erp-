@@ -164,6 +164,32 @@ frappe.ui.form.on('Patient Appointment', {
 					}
 				});
 			}, __('Create'));
+
+			frm.add_custom_button(__('Nutrition Consultation'), function() {
+				frappe.call({
+					method: 'healthcare.healthcare.doctype.nutrition_consultation.nutrition_consultation.create_from_appointment',
+					args: { appointment: frm.doc.name },
+					freeze: true,
+					callback: function(r) {
+						if (r.message) {
+							frappe.set_route('Form', 'Nutrition Consultation', r.message);
+						}
+					}
+				});
+			}, __('Create'));
+
+			frm.add_custom_button(__('Fitness Session'), function() {
+				frappe.call({
+					method: 'healthcare.healthcare.doctype.fitness_session.fitness_session.create_from_appointment',
+					args: { appointment: frm.doc.name },
+					freeze: true,
+					callback: function(r) {
+						if (r.message) {
+							frappe.set_route('Form', 'Fitness Session', r.message);
+						}
+					}
+				});
+			}, __('Create'));
 		}
 	},
 

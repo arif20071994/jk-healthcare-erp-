@@ -7,6 +7,7 @@
  "field_order": [
   "practitioner",
   "practitioner_name",
+  "practitioner_role",
   "department",
   "consultation_charge",
   "is_active"
@@ -16,7 +17,7 @@
    "fieldname": "practitioner",
    "fieldtype": "Link",
    "in_list_view": 1,
-   "label": "Doctor",
+   "label": "Practitioner",
    "options": "Healthcare Practitioner",
    "reqd": 1
   },
@@ -25,7 +26,16 @@
    "fieldname": "practitioner_name",
    "fieldtype": "Data",
    "in_list_view": 1,
-   "label": "Doctor Name",
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "practitioner.practitioner_role",
+   "fieldname": "practitioner_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Role",
+   "options": "Doctor\nNutritionist\nFitness Trainer",
    "read_only": 1
   },
   {

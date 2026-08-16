@@ -1,0 +1,87 @@
+{
+ "actions": [],
+ "creation": "2026-08-16 09:35:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "meal_type",
+  "food_item",
+  "quantity",
+  "unit",
+  "calories",
+  "protein_g",
+  "carbs_g",
+  "fat_g",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "meal_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Meal",
+   "options": "Breakfast\nMid-Morning\nLunch\nEvening Snack\nDinner\nBedtime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "food_item",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Food Item",
+   "reqd": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "quantity",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Qty"
+  },
+  {
+   "default": "g",
+   "fieldname": "unit",
+   "fieldtype": "Select",
+   "label": "Unit",
+   "options": "g\nml\npiece\ncup\nbowl"
+  },
+  {
+   "fieldname": "calories",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Calories"
+  },
+  {
+   "fieldname": "protein_g",
+   "fieldtype": "Float",
+   "label": "Protein (g)"
+  },
+  {
+   "fieldname": "carbs_g",
+   "fieldtype": "Float",
+   "label": "Carbs (g)"
+  },
+  {
+   "fieldname": "fat_g",
+   "fieldtype": "Float",
+   "label": "Fat (g)"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-08-16 09:35:00.000000",
+ "modified_by": "Administrator",
+ "module": "Healthcare",
+ "name": "Nutrition Plan Meal",
+ "owner": "Administrator",
+ "permissions": [],
+ "quick_entry": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

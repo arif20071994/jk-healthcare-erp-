@@ -22,7 +22,7 @@ class HealthcareFacility(Document):
 				continue
 			if row.practitioner in seen:
 				frappe.throw(
-					_("Doctor {0} is assigned more than once").format(
+					_("Practitioner {0} is assigned more than once").format(
 						frappe.bold(row.practitioner_name or row.practitioner)
 					)
 				)

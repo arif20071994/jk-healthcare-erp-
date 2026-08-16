@@ -19,6 +19,7 @@
   "image",
   "column_break_7",
   "status",
+  "practitioner_role",
   "mobile_phone",
   "residence_phone",
   "office_phone",
@@ -275,6 +276,16 @@
    "in_list_view": 1,
    "label": "Status",
    "options": "\nActive\nDisabled",
+   "reqd": 1
+  },
+  {
+   "default": "Doctor",
+   "fieldname": "practitioner_role",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Role",
+   "options": "Doctor\nNutritionist\nFitness Trainer",
    "reqd": 1
   },
   {

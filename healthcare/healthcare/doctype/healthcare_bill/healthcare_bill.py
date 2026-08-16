@@ -16,6 +16,7 @@ from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings impor
 from healthcare.healthcare.operations import (
 	FacilityMismatchError,
 	build_consultation_bill_item,
+	build_wellness_bill_item,
 	calculate_bill_totals,
 	get_consultation_charge,
 	validate_facility_consistency,
@@ -168,6 +169,71 @@ def create_bill_from_appointment(appointment):
 	bill.append("items", item)
 	bill.insert()
 	return bill
+
+
+def _create_wellness_bill(doc, practitioner, item_type, description, charge, reference_doctype):
+	existing = frappe.db.exists(
+		"Healthcare Bill",
+		{"items.reference_dn": doc.name, "docstatus": ["<", 2]},
+	)
+	if existing:
+		frappe.throw(
+			_("Healthcare Bill {0} already exists for this service").format(frappe.bold(existing))
+		)
+
+	facility = doc.get("healthcare_facility")
+	if not facility:
+		facility = frappe.db.get_value("Patient", doc.patient, "healthcare_facility")
+	if not facility:
+		frappe.throw(_("Set a Hospital / Clinic on the document or patient first"))
+
+	item = build_wellness_bill_item(charge, description, item_type=item_type)
+	item["reference_dt"] = reference_doctype
+	item["reference_dn"] = doc.name
+
+	bill = frappe.new_doc("Healthcare Bill")
+	bill.healthcare_facility = facility
+	bill.company = doc.get("company") or frappe.db.get_value("Healthcare Facility", facility, "company")
+	bill.posting_date = today()
+	bill.patient = doc.patient
+	bill.practitioner = practitioner
+	bill.appointment = doc.get("appointment")
+	bill.append("items", item)
+	bill.insert()
+	doc.db_set("invoiced", 1)
+	return bill
+
+
+@frappe.whitelist()
+def create_bill_from_nutrition_consultation(consultation):
+	consultation = frappe.get_doc("Nutrition Consultation", consultation)
+	if consultation.docstatus != 1:
+		frappe.throw(_("Submit the Nutrition Consultation before creating a bill"))
+	return _create_wellness_bill(
+		consultation,
+		consultation.nutritionist,
+		"Nutrition",
+		_("Nutrition Consultation - {0}").format(
+			consultation.nutritionist_name or consultation.nutritionist
+		),
+		consultation.charge,
+		"Nutrition Consultation",
+	)
+
+
+@frappe.whitelist()
+def create_bill_from_fitness_session(session):
+	session = frappe.get_doc("Fitness Session", session)
+	if session.docstatus != 1:
+		frappe.throw(_("Submit the Fitness Session before creating a bill"))
+	return _create_wellness_bill(
+		session,
+		session.trainer,
+		"Fitness",
+		_("Fitness Session - {0}").format(session.trainer_name or session.trainer),
+		session.charge,
+		"Fitness Session",
+	)
 
 
 @frappe.whitelist()
